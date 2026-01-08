@@ -1,0 +1,10 @@
+# Blocked domains and IPs (one per line)
+# Supports exact match and wildcard patterns (*.example.com)
+
+# Example blocked domains
+example-blocked.com
+malicious-site.org
+*.ads.example.com
+
+# Example blocked IP
+192.0.2.5

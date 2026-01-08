@@ -1,0 +1,12 @@
+{
+  "host": "127.0.0.1",
+  "port": 8888,
+  "thread_pool_size": 10,
+  "socket_timeout": 30,
+  "blocked_domains_file": "config/blocked_domains.txt",
+  "enable_caching": true,
+  "cache_size_mb": 50,
+  "cache_ttl_seconds": 3600,
+  "log_directory": "logs",
+  "log_rotation_mb": 10
+}
