@@ -298,6 +298,64 @@ Error: Could not bind to 127.0.0.1:8888
 ### Cache Not Working
 **Solution**: Verify `enable_caching` is `true` in configuration. Only GET requests with 200 status are cached.
 
+### Proxy Environment Variables Interfering with Other Applications
+
+If you set proxy environment variables and then stop the proxy server, applications like Git, npm, pip, etc. will fail to connect.
+
+**Symptoms:**
+```
+fatal: unable to access 'https://github.com/...': Failed to connect to 127.0.0.1 port 8888
+```
+
+**Solution - Remove Proxy Environment Variables:**
+
+*Linux/Mac (bash):*
+```bash
+# Remove proxy settings for current session
+unset http_proxy
+unset https_proxy
+unset HTTP_PROXY
+unset HTTPS_PROXY
+
+# Verify they're removed
+echo $http_proxy  # Should be empty
+```
+
+*Windows (PowerShell):*
+```powershell
+# Remove proxy settings for current session
+Remove-Item Env:HTTP_PROXY -ErrorAction SilentlyContinue
+Remove-Item Env:HTTPS_PROXY -ErrorAction SilentlyContinue
+Remove-Item Env:http_proxy -ErrorAction SilentlyContinue
+Remove-Item Env:https_proxy -ErrorAction SilentlyContinue
+
+# Verify they're removed
+$env:HTTP_PROXY  # Should be empty
+```
+
+**Alternative - Bypass Proxy for Specific Commands:**
+
+*Git (temporary):*
+```bash
+# Linux/Mac
+git config --global --unset http.proxy
+git config --global --unset https.proxy
+
+# Or for a single command
+git -c http.proxy= push origin main
+```
+
+```powershell
+# Windows
+git config --global --unset http.proxy
+git config --global --unset https.proxy
+
+# Or for a single command
+git -c http.proxy="" push origin main
+```
+
+**Best Practice:** Only set proxy environment variables when actively using the proxy server, or use the `-Proxy` parameter in PowerShell / `-x` flag in curl for individual commands instead of environment variables.
+
 ## 📚 Project Structure
 
 ```
