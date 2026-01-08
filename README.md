@@ -13,6 +13,12 @@ A high-performance forward HTTP/HTTPS proxy server with advanced features includ
 - **Configurable**: JSON-based configuration for all server parameters
 - **Pure Python**: No external dependencies - uses only Python standard library
 
+## 🎥 Demo Video
+
+Watch the full demonstration of the proxy server in action:
+
+[View Demo Video](https://drive.google.com/file/d/1RDUFFKSil4s-qy-wVwZRMY0tM4nuGOwd/view?usp=sharing)
+
 ## 📋 Requirements
 
 - Python 3.7 or higher
